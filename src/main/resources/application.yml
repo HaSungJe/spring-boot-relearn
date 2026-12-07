@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: board
+
+  # DB 연결 정보 (compose.yaml 의 값과 맞춘다)
+  datasource:
+    url: jdbc:postgresql://localhost:5432/board
+    username: board
+    password: board
+
+  jpa:
+    hibernate:
+      # 엔티티를 보고 테이블을 자동 생성/변경한다 (개발용. 운영에서는 Flyway 같은 마이그레이션 도구를 쓴다)
+      ddl-auto: update
+    # 트랜잭션이 끝난 뒤(뷰 렌더링 중)에는 DB 연결을 잡고 있지 않게 한다
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+app:
+  jwt:
+    # HS256 서명 키. UTF-8 기준 32바이트 이상이어야 한다.
+    # 아래 기본값은 로컬 개발 전용이다. 실제 환경에서는 환경변수 JWT_SECRET 으로 덮어쓴다.
+    secret: ${JWT_SECRET:local-dev-only-secret-change-me-0123456789}
+    expiration: 1h
+
+logging:
+  level:
+    # 실행되는 SQL 을 로그로 본다
+    org.hibernate.SQL: debug
