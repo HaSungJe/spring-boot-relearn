@@ -1,31 +1,37 @@
 spring:
   application:
-    name: board
+    name: relearn
 
-  # DB 연결 정보 (compose.yaml 의 값과 맞춘다)
+  # DB 연결 (compose.yaml 값과 맞춘다. 환경변수로 덮어쓸 수 있다)
   datasource:
-    url: jdbc:postgresql://localhost:5432/board
-    username: board
-    password: board
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/relearn}
+    username: ${DB_USERNAME:relearn}
+    password: ${DB_PASSWORD:relearn}
 
   jpa:
     hibernate:
-      # 엔티티를 보고 테이블을 자동 생성/변경한다 (개발용. 운영에서는 Flyway 같은 마이그레이션 도구를 쓴다)
+      # 엔티티로 테이블을 만들고 고친다 (개발용)
       ddl-auto: update
-    # 트랜잭션이 끝난 뒤(뷰 렌더링 중)에는 DB 연결을 잡고 있지 않게 한다
     open-in-view: false
-    properties:
-      hibernate:
-        format_sql: true
+
+  # 에러 응답을 ProblemDetail(RFC 9457) 형식으로
+  mvc:
+    problemdetails:
+      enabled: true
+
+  # 목록 응답을 { content, page } 형식으로, 페이지 크기 기본 10 · 최대 100
+  data:
+    web:
+      pageable:
+        serialization-mode: via-dto
+        default-page-size: 10
+        max-page-size: 100
 
 app:
   jwt:
-    # HS256 서명 키. UTF-8 기준 32바이트 이상이어야 한다.
-    # 아래 기본값은 로컬 개발 전용이다. 실제 환경에서는 환경변수 JWT_SECRET 으로 덮어쓴다.
+    # HS256 키, UTF-8 32바이트 이상. 기본값은 로컬 개발 전용 — 실제 환경은 JWT_SECRET 으로 덮어쓴다
     secret: ${JWT_SECRET:local-dev-only-secret-change-me-0123456789}
-    expiration: 1h
-
-logging:
-  level:
-    # 실행되는 SQL 을 로그로 본다
-    org.hibernate.SQL: debug
+    access-token-ttl: 20m
+    refresh-token-ttl: 365d
+    # 재발급 후 이전 refresh 토큰을 더 쓸 수 있는 시간
+    refresh-grace-period: 1m

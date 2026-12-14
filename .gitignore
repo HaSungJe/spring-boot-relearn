@@ -1,11 +1,20 @@
-HELP.md
+### Gradle ###
 .gradle
 build/
 !gradle/wrapper/gradle-wrapper.jar
 !**/src/main/**/build/
 !**/src/test/**/build/
 
-### STS ###
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+out/
+!**/src/main/**/out/
+!**/src/test/**/out/
+
+### Eclipse / STS ###
 .apt_generated
 .classpath
 .factorypath
@@ -17,24 +26,23 @@ bin/
 !**/src/main/**/bin/
 !**/src/test/**/bin/
 
-### IntelliJ IDEA ###
-.idea
-*.iws
-*.iml
-*.ipr
-out/
-!**/src/main/**/out/
-!**/src/test/**/out/
-
-### NetBeans ###
-/nbproject/private/
-/nbbuild/
-/dist/
-/nbdist/
-/.nb-gradle/
-
 ### VS Code ###
 .vscode/
 
-### Claude / superpowers 작업 기록 ###
-.superpowers/
+### OS ###
+.DS_Store
+
+### Logs ###
+*.log
+
+### 환경변수 ###
+.env
+
+### Claude Code - 개인 오버라이드 ###
+.claude/settings.local.json
+.claude/settings.json
+.claude/worktrees/
+
+### beaver ###
+.beaver/.auto-branch-state.json
+.beaver/config.json
